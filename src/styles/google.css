@@ -333,7 +333,10 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 /* ---------- easter egg effects ---------- */
 .gp.fx-askew { transform: rotate(1.2deg); }
-.gp.fx-upside { transform: rotate(180deg); }
+/* Flip only the visible screen: the page becomes its own viewport-sized
+   scroll box, turned around its own centre, so the header lands at the
+   bottom edge instead of mid-screen. */
+.gp.fx-upside { position: fixed; inset: 0; overflow-y: auto; transform: rotate(180deg); transform-origin: 50% 50%; }
 .gp.fx-barrel { animation: roll 1.5s ease-in-out; }
 @keyframes roll { to { transform: rotate(360deg); } }
 .fx-blink b, .fx-blink h1, .fx-blink .r-title { animation: blink 1s steps(1) infinite; }

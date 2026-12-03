@@ -371,6 +371,23 @@ export default function GoogleProfile() {
   const [toast, setToast] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const inputRef = useRef(null);
+  const pageRef = useRef(null);
+  const upside = fx === 'fx-upside';
+
+  // Upside down, the page scrolls inside its own flipped box. Reverse the
+  // wheel so scrolling down still moves the content up on screen.
+  useEffect(() => {
+    const el = pageRef.current;
+    if (!upside || !el) return;
+    const onWheel = e => { e.preventDefault(); el.scrollTop -= e.deltaY; };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [upside]);
+
+  const toTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    pageRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -406,7 +423,7 @@ export default function GoogleProfile() {
         if (egg.banner?.kind === 'hearts') setHearts(Date.now());
         else if (egg.banner) setBanner(egg.banner);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toTop();
       return;
     }
 
@@ -428,7 +445,7 @@ export default function GoogleProfile() {
   const goTab = id => {
     setTab(id);
     if (id === 'images') return setViewer(0);
-    if (id === 'all') return window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (id === 'all') return toTop();
     if (id === 'more') return setToast("that's everything, promise ♡");
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -437,7 +454,7 @@ export default function GoogleProfile() {
 
   return <>
     <a className="skip-link" href="#main">Skip to results</a>
-    <div className={'gp ' + fx} id="top">
+    <div className={'gp ' + fx} id="top" ref={pageRef} onScroll={upside ? e => setScrolled(e.currentTarget.scrollTop > 4) : undefined}>
       <header className={'g-header' + (scrolled ? ' scrolled' : '')}>
         <div className="g-bar">
           <Logo />
