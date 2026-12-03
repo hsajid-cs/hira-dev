@@ -9,5 +9,7 @@
 - **Photos**: `hira.jpg.jpg` (portrait) and `hira-grad.jpeg` (graduation). They open in a preview modelled on the image-results side panel (user-chosen over a full-screen photos-app viewer): a docked panel on desktop, a full-screen sheet on phones. To add a photo, add it to the `photos` array with source/title/visit.
 - **Search dropdown bug fix**: the tabs (`position: relative`, later in the DOM) painted over and swallowed clicks on the absolutely positioned suggestions. Fixed with explicit z-index layers; the open search box uses a solid background.
 - **Easter eggs are data-driven** (`eggs.js`). Effects are classes on `.gp`; overlays (viewer, toast, hearts) render outside it so transforms don't break `position: fixed`.
+- **Upside down flips the screen, not the document** (the user found the old flip weird): rotating the whole tall page about a point 30% down it put the sticky header mid-screen. Now `.gp` turns into a fixed, viewport-sized scroll box spun about its own centre, so the header sits on the bottom edge. Wheel scrolling is reversed so it still feels natural; touch scrolling is left as is.
 - **Real external links only**: GitHub (`hsajid-cs`) and ratemydost.hirasajid.dev.
 - Reduced-motion users get animations effectively disabled.
+- **Analytics calls go through `track()`** (no-op without a PostHog key); don't import `posthog-js` in components. Details in `.claude/analytics/`.

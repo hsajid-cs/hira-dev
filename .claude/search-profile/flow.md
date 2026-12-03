@@ -30,7 +30,8 @@
 
 ## Search flow (`runSearch`)
 1. Empty → "hira sajid"; clears fx and banner.
-2. `findEgg` (`src/google/eggs.js`) → CSS fx class on `.gp` or a banner.
+2. `findEgg` (`src/google/eggs.js`) → CSS fx class on `.gp` or a banner. Eggs scroll to top via `toTop()` (window and `.gp`).
+   - `fx-upside`: `.gp` becomes a fixed, viewport-sized scroll box rotated 180° about its centre; a non-passive wheel listener reverses wheel scrolling; `.gp`'s own `onScroll` drives the header's `scrolled` state while flipped.
 3. Project title match → open its detail, scroll to Projects.
 4. Keywords project/work/research/about → scroll to section.
 5. Queries without "hira" → "Showing results for" banner.
@@ -38,3 +39,6 @@
 ## Responsive
 - ≤1240px: smaller left offset; bubbles under the collage.
 - ≤760px: centered logo, full-width search, scrolling tabs, hero as a swipe strip, About card above results, project cards 78vw, tool groups stacked, viewer info as bottom sheet without arrow buttons.
+
+## Analytics hooks
+- `GoogleProfile.jsx` calls `track()` from `src/analytics/posthog.js` in `runSearch`, `goTab`, the `ProjectCarousel` `onPick`, and an effect on `viewer`. See `.claude/analytics/flow.md`.

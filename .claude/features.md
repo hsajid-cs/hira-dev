@@ -51,3 +51,22 @@ Before modifying this feature, read:
 
 - .claude/portfolio-content/flow.md
 - .claude/portfolio-content/decisions.md
+
+---
+
+## 4. Analytics (PostHog)
+
+Directory:
+
+.claude/analytics/
+
+Status: Complete (needs VITE_POSTHOG_KEY in .env.local / host env to send events). Custom events instrumented in src/google/GoogleProfile.jsx.
+
+Dependencies:
+
+- Search Results Profile (hooks into its entry, src/main.jsx)
+
+Before modifying this feature, read:
+
+- .claude/search-profile/flow.md
+- .claude/search-profile/decisions.md
