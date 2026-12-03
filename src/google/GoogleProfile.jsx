@@ -3,6 +3,7 @@ import portrait from '../assets/hira.jpg.jpg';
 import gradPhoto from '../assets/hira-grad.jpeg';
 import { aboutData, projectsData, experienceData, researchData, certificationsData, volunteeringData } from '../data/portfolioData';
 import { findEgg, suggestions } from './eggs';
+import { track } from '../analytics/posthog';
 
 const GITHUB = 'https://github.com/hsajid-cs';
 const DEFAULT_QUERY = 'hira sajid';
@@ -405,6 +406,10 @@ export default function GoogleProfile() {
     document.title = submitted + ' - Search';
   }, [submitted]);
 
+  useEffect(() => {
+    if (viewer !== null) track('photo_viewed', { photo: photos[viewer]?.title });
+  }, [viewer]);
+
   const runSearch = raw => {
     const q = (raw ?? query).trim() || DEFAULT_QUERY;
     setQuery(q);
@@ -416,6 +421,7 @@ export default function GoogleProfile() {
 
     const egg = findEgg(q);
     if (egg) {
+      track('search', { query: q, result: 'easter_egg', egg: egg.fx || egg.banner?.kind });
       // Re-apply on the next frame so the same egg can run twice in a row.
       requestAnimationFrame(() => {
         if (egg.fx) setFx(egg.fx);
@@ -430,6 +436,7 @@ export default function GoogleProfile() {
     const lower = q.toLowerCase();
     const project = projectsData.entries.find(p => lower.includes(p.title.toLowerCase()) || p.title.toLowerCase().includes(lower));
     if (project) {
+      track('search', { query: q, result: 'project', project: project.title });
       setPicked(project.title);
       document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
@@ -439,11 +446,13 @@ export default function GoogleProfile() {
       const id = section === 'project' ? 'projects' : section;
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    track('search', { query: q, result: section ? 'section' : 'none', section });
     if (!lower.includes('hira')) setBanner({ kind: 'showingFor', text: q });
   };
 
   const goTab = id => {
     setTab(id);
+    track('tab_selected', { tab: id });
     if (id === 'images') return setViewer(0);
     if (id === 'all') return toTop();
     if (id === 'more') return setToast("that's everything, promise ♡");
@@ -581,7 +590,7 @@ export default function GoogleProfile() {
           <div className="col-main">
             <section id="projects" aria-labelledby="proj-h">
               <h2 id="proj-h">Projects</h2>
-              <ProjectCarousel picked={picked} onPick={t => setPicked(p => (p === t ? null : t))} />
+              <ProjectCarousel picked={picked} onPick={t => { if (picked !== t) track('project_opened', { project: t }); setPicked(p => (p === t ? null : t)); }} />
               {picked && <ProjectDetail title={picked} onClose={() => setPicked(null)} />}
             </section>
 
