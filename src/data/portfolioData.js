@@ -6,12 +6,12 @@ export const aboutData = {
     {
       title: 'Hira Sajid',
       meta: 'Software Engineer · CS @ NUST · Islamabad',
-      body: "A Computer Science graduate from NUST with a focus on software engineering and machine learning. Experienced in building AI-powered automation workflows, training ML models on biomedical signal data, and developing full-stack applications for production use.\n\nProficient in designing clean system architectures, maintaining thorough documentation, and delivering solutions that address real-world problems. Active in volunteer work and technical writing."
+      body: "i'm a computer science grad from NUST who got way too into software engineering and machine learning. i've trained models on brain signals (yes, EEG), built ai workflows that do the boring stuff so people don't have to, and shipped full-stack apps that real humans use."
     },
     {
       title: 'Current Focus',
       meta: 'Day-to-Day',
-      body: "Currently working as a Jr. Software Engineer at Quest, building AI-powered automation workflows, LangChain pipelines, and deploying cloud-based services. Previously interned at Zoomiez.io, contributing to OCR pipelines, embedding systems, and FAISS-based retrieval for education technology. Committed to clean architectures, reliable pipelines, and maintainable systems."
+      body: "right now i'm a jr. software engineer at Quest, connecting ai pipelines, apis and cloud stuff like a very nerdy friendship bracelet. before that i interned at Zoomiez.io doing OCR, embeddings and search for edtech. outside of code: decor duty at campus events, volunteering, and making things out of paper and glue."
     }
   ]
 };
