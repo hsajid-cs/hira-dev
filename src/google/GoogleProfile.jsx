@@ -554,7 +554,7 @@ export default function GoogleProfile() {
             </Bubble>
             <a className="bubble wide" href={projectsData.entries[2].link} target="_blank" rel="noopener noreferrer">
               <span className="wide-text">
-                <span className="news-src"><span className="dot-ic">★</span> ratemydost.hirasajid.dev</span>
+                <span className="news-src"><span className="dot-ic">★</span> <span className="src-url">ratemydost.hirasajid.dev</span></span>
                 <span className="wide-title">Rate My Dost is live: rank your friends, lovingly</span>
                 <span className="news-date">2025</span>
               </span>
