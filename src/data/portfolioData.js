@@ -90,7 +90,7 @@ export const hobbySitesData = {
       host: 'designs.hirasajid.dev',
       link: 'https://designs.hirasajid.dev/',
       body: 'A home for her design work.',
-      live: false
+      live: true
     }
   ]
 };
