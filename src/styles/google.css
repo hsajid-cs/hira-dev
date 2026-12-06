@@ -168,6 +168,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .prof-ic.gh { background: #fff; color: #111; }
 .prof-ic.rmd { background: #ffc94d; color: #7a4f00; font-size: 26px; }
 .prof-ic.cv { background: var(--pink); color: #5a1631; }
+.prof-ic.crafts { background: #6fd4a0; color: #0b3a22; font-size: 26px; }
+.prof-ic.designs { background: #d29cff; color: #3c1155; font-size: 26px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font-size: 13.5px; padding: 4px 12px; border-radius: 999px; border: 1px solid #5f6368; color: var(--soft); }
@@ -273,6 +275,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .fav-letter.z { background: #81c995; color: #13391f; }
 .fav-letter.r { background: #fff; font-size: 15px; }
 .fav-letter.n { background: #8ab4f8; color: #10264f; }
+.fav-letter.crafts { background: #6fd4a0; color: #0b3a22; }
+.fav-letter.designs { background: #d29cff; color: #3c1155; }
 .r-site-wrap { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
 .r-site { font-size: 15px; }
 .r-crumb { font-size: 13px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

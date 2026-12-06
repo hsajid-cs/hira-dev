@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import portrait from '../assets/hira.jpg.jpg';
 import gradPhoto from '../assets/hira-grad.jpeg';
-import { aboutData, projectsData, experienceData, researchData, certificationsData, volunteeringData } from '../data/portfolioData';
+import { aboutData, projectsData, experienceData, researchData, certificationsData, volunteeringData, hobbySitesData } from '../data/portfolioData';
 import { findEgg, suggestions } from './eggs';
 import { track } from '../analytics/posthog';
 
@@ -13,6 +13,8 @@ const degree = experienceData.entries.find(e => /computer science/i.test(e.title
 const [quest, zoomiez] = experienceData.entries.filter(e => e !== degree);
 const intro = aboutData.entries[0].body;
 const panda = researchData.entries[0];
+const [crafts, designs] = hobbySitesData.entries;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 // Accent colour per project card (dot + top stripe).
 const projectAccent = {
@@ -51,7 +53,7 @@ const infoRows = [
   ['Research', <a href="#research">PANDA: EEG-based infant pain detection</a>],
   ['Certifications', certificationsData.entries.map(c => c.title).join(', ')],
   ['Based in', 'Islamabad, Pakistan'],
-  ['Hobbies', 'Event decor, paper & glue crafts'],
+  ['Hobbies', <>Event decor, <a href={crafts.link} {...ext}>paper & glue crafts</a>, <a href={designs.link} {...ext}>design</a></>],
 ];
 
 const tabs = [['all', 'All'], ['projects', 'Projects'], ['work', 'Work'], ['research', 'Research'], ['images', 'Images'], ['more', 'More']];
@@ -578,6 +580,8 @@ export default function GoogleProfile() {
             <div className="profiles">
               <a href={GITHUB} target="_blank" rel="noopener noreferrer"><span className="prof-ic gh"><Icon name="github" size={28} /></span>GitHub</a>
               <a href={projectsData.entries[2].link} target="_blank" rel="noopener noreferrer"><span className="prof-ic rmd">★</span>Rate My Dost</a>
+              <a href={crafts.link} {...ext}><span className="prof-ic crafts">✂</span>Crafts</a>
+              <a href={designs.link} {...ext}><span className="prof-ic designs">✎</span>Designs</a>
               <a href="#work"><span className="prof-ic cv"><Icon name="link" size={26} /></span>Résumé</a>
             </div>
             <hr className="g-rule thin" />
@@ -603,6 +607,14 @@ export default function GoogleProfile() {
               icon={<Icon name="github" size={18} />}>
               <p>Code for PANDA, AgriTech Lens, MoodWave, Pact AI and more. <b>Mostly Python</b>, some React, a little Dart.</p>
             </Result>
+
+            {hobbySitesData.entries.map(h =>
+              <Result key={h.host} site={h.title} crumb={'https://' + h.host} href={h.link}
+                title={`${h.title} · Hira Sajid${h.live ? '' : ' (coming soon)'}`}
+                icon={<span className={'fav-letter ' + h.title.toLowerCase()}>{h.title === 'Crafts' ? '✂' : '✎'}</span>}
+                extra={h.tags && <div className="chips">{h.tags.map(t => <span key={t} className="chip">{t}</span>)}</div>}>
+                <p>{!h.live && <span className="muted">Coming soon — </span>}{h.body}</p>
+              </Result>)}
 
             <div id="research" className="anchor" />
             <Result site="Research" crumb="nust › seecs › panda" href="#research" title={panda.title}
