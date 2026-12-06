@@ -74,6 +74,27 @@ export const projectsData = {
   ]
 };
 
+// Hobby sites. `live: false` still links out, but the page labels it "coming soon".
+export const hobbySitesData = {
+  entries: [
+    {
+      title: 'Crafts',
+      host: 'crafts.hirasajid.dev',
+      link: 'https://crafts.hirasajid.dev/',
+      body: 'Paper, glue and whatever else was lying around: the things she makes away from the keyboard, shown off in an interactive 3D gallery.',
+      tags: ['react', 'vite', 'three.js', 'framer motion'],
+      live: true
+    },
+    {
+      title: 'Designs',
+      host: 'designs.hirasajid.dev',
+      link: 'https://designs.hirasajid.dev/',
+      body: 'A home for her design work.',
+      live: false
+    }
+  ]
+};
+
 export const experienceData = {
   title: 'Experience',
   sub: 'Professional Timeline',

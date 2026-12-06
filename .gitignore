@@ -7,3 +7,6 @@ node_modules/
 
 # built by Cloudflare Pages on deploy; never commit (would embed the PostHog key)
 dist/
+
+# local Claude Code docs and settings
+.claude/
